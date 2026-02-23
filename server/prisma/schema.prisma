@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Player {
+  id                  String   @id @default(uuid())
+  name                String
+  startTime           DateTime @default(now())
+  endTime             DateTime?
+  completionTime      Int?     // In milliseconds, for leaderboard sorting
+  currentPokemonIndex Int      @default(0)
+  isCompleted         Boolean  @default(false)
+  
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+// Pokemon locations can be stored here for dynamic updates, 
+// or in a config file. Storing in DB allows admin updates without redeploy.
+model PokemonLocation {
+  id             Int     @id @default(autoincrement())
+  sequenceOrder  Int     @unique
+  name           String
+  latitude       Float
+  longitude      Float
+  imageUrl       String?
+  unlockRadius   Float   @default(10.0) // meters
+}
+
+model AdminConfig {
+  key   String @id
+  value String
+}

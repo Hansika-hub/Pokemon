@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  background-color: #FFDE00;
+  /* Pikachu Yellow */
+  background-image:
+    radial-gradient(#ffeb3b 15%, transparent 16%),
+    radial-gradient(#ffeb3b 15%, transparent 16%);
+  background-position: 0 0, 25px 25px;
+  background-size: 50px 50px;
+}
+
+.map-container {
+  height: 100%;
+  width: 100%;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.glass-dark {
+  background: rgba(30, 30, 30, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nes-btn {
+  /* Pixel art button style if needed */
+  box-shadow: inset -4px -4px #adafbc;
+}
